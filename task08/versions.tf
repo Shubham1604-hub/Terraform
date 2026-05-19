@@ -13,8 +13,8 @@ terraform {
     }
 
     kubectl = {
-      source  = "alekc/kubectl"
-      version = "~> 2.0"
+      source  = "gavinbunney/kubectl"
+      version = "~> 1.14"
     }
   }
 }
@@ -33,17 +33,16 @@ provider "azurerm" {
 }
 
 provider "kubernetes" {
-  host                   = try(module.aks.host, "https://127.0.0.1")
+  host                   = try(module.aks.host, "")
   client_certificate     = try(base64decode(module.aks.client_certificate), "")
   client_key             = try(base64decode(module.aks.client_key), "")
   cluster_ca_certificate = try(base64decode(module.aks.cluster_ca_certificate), "")
 }
 
 provider "kubectl" {
-  host                   = try(module.aks.host, "https://127.0.0.1")
+  host                   = try(module.aks.host, "")
   client_certificate     = try(base64decode(module.aks.client_certificate), "")
   client_key             = try(base64decode(module.aks.client_key), "")
   cluster_ca_certificate = try(base64decode(module.aks.cluster_ca_certificate), "")
   load_config_file       = false
-  apply_retry_count      = 15
 }
