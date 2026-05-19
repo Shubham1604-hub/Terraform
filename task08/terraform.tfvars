@@ -31,7 +31,7 @@ tags = {
   Creator = "shubhamparsharam_patgavkar@epam.com"
 }
 
-repo_url = "https://github.com/m-vp/Terraform-Task#main:task08/application"
+repo_url = "https://github.com/Shubham1604-hub/task03#main:task08"
 
 aci_ip_type = "Public"
 aci_os_type = "Linux"
