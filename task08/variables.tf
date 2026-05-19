@@ -1,5 +1,5 @@
 variable "name_prefix" {
-  description = "prefix"
+  description = "Prefix for naming resources"
   type        = string
 }
 
@@ -9,15 +9,26 @@ variable "resource_group_name" {
 }
 
 variable "location" {
-  description = "Azure region"
+  description = "Azure region for resources"
   type        = string
 }
 
+variable "tags" {
+  description = "Tags to apply to resources"
+  type        = map(string)
+  default     = {}
+}
 
-## redis vars
+# Key Vault variables
+variable "kv_sku" {
+  description = "Key Vault SKU"
+  type        = string
+  default     = "standard"
+}
 
+# Redis variables
 variable "redis_capacity" {
-  description = "Redis capacity"
+  description = "Redis cache capacity"
   type        = number
 }
 
@@ -27,35 +38,48 @@ variable "redis_sku_name" {
 }
 
 variable "redis_family" {
-  description = "Redis SKU family"
+  description = "Redis family"
   type        = string
 }
 
 variable "redis_primary_key_secret_name" {
-  description = "Secret name for Redis primary key"
+  description = "Name of the secret for Redis primary key in Key Vault"
   type        = string
 }
 
 variable "redis_hostname_secret_name" {
-  description = "Secret name for Redis hostname"
+  description = "Name of the secret for Redis hostname in Key Vault"
   type        = string
 }
 
-## keyvault variables
-
-variable "kv_sku" {
-  description = "Key Vault SKU"
+variable "redis_port" {
+  description = "Redis port number"
   type        = string
+  default     = "6380"
 }
 
+variable "redis_ssl_mode" {
+  description = "Redis SSL mode"
+  type        = string
+  default     = "True"
+}
 
-
-# 📦 ACR
-
-
+# ACR variables
 variable "acr_sku" {
-  description = "ACR SKU"
+  description = "Azure Container Registry SKU"
   type        = string
+  default     = "Basic"
+}
+
+variable "repo_url" {
+  description = "GitHub repository URL for container build"
+  type        = string
+}
+
+variable "git_pat" {
+  description = "GitHub Personal Access Token for ACR to access the repository"
+  type        = string
+  sensitive   = true
 }
 
 variable "docker_image_name" {
@@ -63,93 +87,75 @@ variable "docker_image_name" {
   type        = string
 }
 
-variable "repo_url" {
-  description = "The URL of the Git repository containing the Dockerfile"
-  type        = string
-}
-
-variable "git_pat" {
-  description = "The Personal Access Token (PAT) for accessing the Git repository"
-  type        = string
-  sensitive   = true
-}
-
-## ACI variables
-
+# ACI variables
 variable "aci_sku" {
-  description = "ACI SKU"
+  description = "Azure Container Instance SKU"
   type        = string
-}
-
-
-variable "node_pool_name" {
-  description = "AKS node pool name"
-  type        = string
-}
-
-variable "node_count" {
-  description = "Number of nodes"
-  type        = number
-}
-
-variable "node_vm_size" {
-  description = "VM size for nodes"
-  type        = string
-}
-
-variable "os_disk_type" {
-  description = "OS disk type"
-  type        = string
-}
-
-variable "os_disk_size_gb" {
-  description = "OS disk size in GB"
-  type        = number
-}
-
-variable "tags" {
-  description = "Common tags"
-  type        = map(string)
+  default     = "Standard"
 }
 
 variable "aci_ip_type" {
-  description = "ip type"
+  description = "Azure Container Instance IP address type"
   type        = string
+  default     = "Public"
 }
 
 variable "aci_os_type" {
-  description = "os type"
+  description = "Azure Container Instance OS type"
   type        = string
+  default     = "Linux"
 }
 
 variable "aci_cpu" {
-  description = "CPU cores for the container"
+  description = "CPU cores for Azure Container Instance"
   type        = string
+  default     = "0.5"
 }
 
 variable "aci_memory" {
-  description = "Memory in GB for the container"
+  description = "Memory in GB for Azure Container Instance"
   type        = string
+  default     = "1.5"
 }
 
 variable "aci_dns_label" {
-  description = "label for dns"
+  description = "DNS label for Azure Container Instance"
   type        = string
 }
 
 variable "application_port" {
-  description = "Port on which the application will run"
+  description = "Application port number"
   type        = number
+  default     = 8080
 }
 
-variable "redis_port" {
-  description = "Port on which Redis is running"
-  type        = number
-}
-
-variable "redis_ssl_mode" {
-  description = "SSL mode for Redis connection"
+# AKS variables
+variable "node_pool_name" {
+  description = "AKS node pool name"
   type        = string
+  default     = "system"
 }
 
+variable "node_count" {
+  description = "Number of nodes in the AKS cluster"
+  type        = number
+  default     = 1
+}
 
+variable "node_vm_size" {
+  description = "VM size for AKS nodes"
+  type        = string
+  default     = "Standard_D2ads_v6"
+}
+
+variable "os_disk_type" {
+  description = "OS disk type for AKS nodes"
+  type        = string
+  default     = "Ephemeral"
+}
+
+variable "os_disk_size_gb" {
+  description = "OS disk size in GB for AKS nodes"
+  type        = number
+  default     = 50
+}

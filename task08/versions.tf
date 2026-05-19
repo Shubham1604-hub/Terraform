@@ -30,18 +30,19 @@ provider "azurerm" {
 }
 
 
+
+
 provider "kubernetes" {
-  host                   = try(module.aks.host, "")
-  client_certificate     = try(base64decode(module.aks.client_certificate), "")
-  client_key             = try(base64decode(module.aks.client_key), "")
-  cluster_ca_certificate = try(base64decode(module.aks.cluster_ca_certificate), "")
+  host                   = module.aks.host
+  client_certificate     = base64decode(module.aks.client_certificate)
+  client_key             = base64decode(module.aks.client_key)
+  cluster_ca_certificate = base64decode(module.aks.cluster_ca_certificate)
 }
 
 provider "kubectl" {
-  host                   = try(module.aks.host, "")
-  client_certificate     = try(base64decode(module.aks.client_certificate), "")
-  client_key             = try(base64decode(module.aks.client_key), "")
-  cluster_ca_certificate = try(base64decode(module.aks.cluster_ca_certificate), "")
+  host                   = module.aks.host
+  client_certificate     = base64decode(module.aks.client_certificate)
+  client_key             = base64decode(module.aks.client_key)
+  cluster_ca_certificate = base64decode(module.aks.cluster_ca_certificate)
   load_config_file       = false
 }
-
